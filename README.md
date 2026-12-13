@@ -46,17 +46,10 @@ mastery-roadmap/
 
 ## Installation
 
-Clone this repository into your agent's skills directory:
+Place this repository inside your agent's skills directory:
 
-### Antigravity (Global)
-```bash
-git clone https://github.com/<your-username>/mastery-roadmap.git ~/.gemini/config/skills/mastery-roadmap
-```
-
-### Project-Local (Antigravity / Compatible Agents)
-```bash
-git clone https://github.com/<your-username>/mastery-roadmap.git .agents/skills/mastery-roadmap
-```
+- **Global (Antigravity)**: `~/.gemini/config/skills/mastery-roadmap`
+- **Project-Local (Antigravity / Compatible Agents)**: `.agents/skills/mastery-roadmap`
 
 ## Example Prompts
 
