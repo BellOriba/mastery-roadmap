@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mastery-roadmap — Hub de Currículos</title>
+  <link rel="stylesheet" href="roadmaps/engine.css" />
+  <style>
+    .hub-hero {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 82% 20%, var(--tier-3-soft), transparent 44%),
+        radial-gradient(circle at 14% 85%, var(--tier-1-soft), transparent 42%),
+        var(--bg);
+    }
+    .hub-hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .hub-hero p {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      max-width: 64ch;
+    }
+    .hub-section {
+      padding: 36px 0 72px;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hub-card:hover {
+      text-decoration: none;
+      transform: translateY(-3px);
+      border-color: var(--card-accent, var(--accent));
+      box-shadow: var(--shadow-md);
+    }
+    .hub-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hub-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--card-accent, var(--accent));
+    }
+    .hub-card h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+    }
+    .hub-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .hub-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .hub-progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">◈</span>
+          <span>mastery-roadmap</span>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-icon" id="btn-theme" type="button" aria-label="Alternar tema" title="Alternar tema claro/escuro">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hub-hero">
+    <div class="container">
+      <div class="hero-eyebrow">Hub de Aprendizado Interconectado</div>
+      <h1>Seus Roadmaps de Maestria</h1>
+      <p>Escolha uma trilha para estudar de Iniciante a Expert. Tópicos que se apoiam entre disciplinas diferentes ficam conectados entre si — e seu progresso é sincronizado automaticamente.</p>
+    </div>
+  </section>
+
+  <main class="container hub-section">
+    <div class="hub-grid" id="hub-grid"></div>
+  </main>
+
+  <footer class="container footer">
+    <span>Para adicionar um novo roadmap, crie um HTML em <code>roadmaps/</code> e registre-o em <code>roadmaps/registry.js</code>.</span>
+  </footer>
+
+  <script src="roadmaps/registry.js"></script>
+  <script>
+    (() => {
+      const THEME_KEY = 'mastery-roadmap::theme';
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      const grid = document.getElementById('hub-grid');
+      const registry = window.ROADMAP_REGISTRY || [];
+      grid.innerHTML = registry.map((r) => {
+        let meta = { done: 0, total: 0, pct: 0 };
+        try {
+          const raw = localStorage.getItem(`mastery-roadmap-meta::${r.id}`);
+          if (raw) meta = JSON.parse(raw);
+        } catch {}
+        return `
+          <a class="hub-card" href="roadmaps/${r.file}" style="--card-accent: ${r.color}">
+            <div class="hub-card-top">
+              <span class="hub-icon" aria-hidden="true">${r.icon}</span>
+              <span class="pill pill-hours">${meta.total ? `${meta.done}/${meta.total} concluídos` : 'Abrir roadmap →'}</span>
+            </div>
+            <div>
+              <h2>${r.title}</h2>
+              <p>${r.subtitle}</p>
+            </div>
+            <div class="hub-progress">
+              <div class="hub-progress-row">
+                <span>Progresso</span>
+                <strong>${meta.pct}%</strong>
+              </div>
+              <div class="tier-progress-bar">
+                <div class="tier-progress-fill" style="width:${meta.pct}%; background:${r.color}"></div>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

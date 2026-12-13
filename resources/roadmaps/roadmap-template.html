@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}} — mastery-roadmap</title>
+  <link rel="stylesheet" href="engine.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="application/json" id="roadmap-data">
+  {
+    "meta": {
+      "id": "{{ROADMAP_ID}}",
+      "shortTitle": "{{SHORT_TITLE}}",
+      "icon": "◈",
+      "domain": "{{DOMAIN}} · Beginner → Expert",
+      "title": "{{TITLE}}",
+      "subtitle": "{{SUBTITLE}}",
+      "language": "{{LANG}}"
+    },
+    "tiers": [
+      {
+        "id": "tier-1",
+        "number": 1,
+        "level": "Beginner",
+        "name": "Foundations",
+        "tagline": "Build core fluency and mental models before branching out.",
+        "colorVar": "--tier-1",
+        "softVar": "--tier-1-soft",
+        "milestone": {
+          "id": "{{ROADMAP_ID}}-ms-1",
+          "title": "Milestone 1 — Core Readiness",
+          "description": "Verify you can apply foundational concepts independently before advancing.",
+          "criteria": [
+            "Concrete verifiable skill or project criterion 1",
+            "Concrete verifiable skill or project criterion 2"
+          ]
+        },
+        "rows": [
+          {
+            "label": "Starting Point",
+            "nodes": [
+              {
+                "id": "topic-1",
+                "title": "Foundational Topic",
+                "priority": "core",
+                "estimatedHours": 20,
+                "prereqs": [],
+                "why": "One or two sentences explaining why this topic unlocks everything that follows.",
+                "checklist": [
+                  "Specific sub-skill 1",
+                  "Specific sub-skill 2",
+                  "Specific sub-skill 3"
+                ],
+                "pitfalls": [
+                  "Common mistake beginners make here"
+                ],
+                "completionCriterion": "You have mastered this topic when you can...",
+                "resources": [
+                  {
+                    "title": "Recommended Free Course or Book",
+                    "url": "https://example.com",
+                    "type": "curso",
+                    "free": true,
+                    "level": "essencial"
+                  }
+                ],
+                "crossLinks": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="registry.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
